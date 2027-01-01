@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Logs & runtime PID files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.questlog-runtime/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Test coverage & temporary test data
+coverage/
+tmp/
+.tmp/
+
+# Never commit user data directories inside repo
+QuestLog-Data/

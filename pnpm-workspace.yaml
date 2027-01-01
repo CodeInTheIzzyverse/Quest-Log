@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "shared"
+
+allowBuilds:
+  "@nestjs/core": true
+  "esbuild": true
+  "sharp": true

@@ -1,0 +1,28 @@
+{
+  "name": "questlog-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QuestLog — Local-first academic productivity and personal project management application with RPG gamification",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @questlog/backend --filter @questlog/frontend dev",
+    "dev:backend": "pnpm --filter @questlog/backend dev",
+    "dev:frontend": "pnpm --filter @questlog/frontend dev",
+    "build": "pnpm --filter @questlog/shared build && pnpm --filter @questlog/backend build && pnpm --filter @questlog/frontend build",
+    "build:shared": "pnpm --filter @questlog/shared build",
+    "build:backend": "pnpm --filter @questlog/backend build",
+    "build:frontend": "pnpm --filter @questlog/frontend build",
+    "start:backend": "pnpm --filter @questlog/backend start:prod",
+    "start:frontend": "pnpm --filter @questlog/frontend start",
+    "test": "pnpm --filter @questlog/backend test",
+    "test:cov": "pnpm --filter @questlog/backend test:cov",
+    "typecheck": "pnpm --filter @questlog/shared typecheck && pnpm --filter @questlog/backend typecheck && pnpm --filter @questlog/frontend typecheck",
+    "generate:icon": "node scripts/generate-icon.mjs",
+    "shortcut": "powershell -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1",
+    "install:app": "pnpm install && pnpm build:shared && node scripts/generate-icon.mjs && powershell -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1"
+  }
+}

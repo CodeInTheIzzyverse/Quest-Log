@@ -1,0 +1,27 @@
+{
+  "appName": "QuestLog",
+  "appVersion": "1.0.0",
+  "dataSchemaVersion": 1,
+  "configSchemaVersion": 1,
+  "timezone": "America/Bogota",
+  "locale": "es-CO",
+  "host": "127.0.0.1",
+  "ports": {
+    "frontend": 3000,
+    "backend": 3001
+  },
+  "universityQuickLinks": [
+    {
+      "id": "udea-grades",
+      "label": "Notas Académicas UdeA",
+      "url": "https://www.udea.edu.co/wps/myportal/udea/web/inicio/somos-udea/estudiantes/vida-academica/Contenido/asMenuLateral/notas-academicas",
+      "description": "Portal de consulta de notas académicas de la Universidad de Antioquia"
+    },
+    {
+      "id": "udea-main",
+      "label": "Universidad de Antioquia",
+      "url": "https://www.udea.edu.co/",
+      "description": "Sitio web oficial de la Universidad de Antioquia"
+    }
+  ]
+}

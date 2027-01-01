@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "react-big-calendar/lib/css/react-big-calendar.css";
+
+:root,
+[data-theme="arcane"] {
+  --ql-bg: #080812;
+  --ql-surface: #111124;
+  --ql-surface-2: #181833;
+  --ql-border: rgba(168, 85, 247, 0.24);
+  --ql-primary: #a855f7;
+  --ql-secondary: #06b6d4;
+  --ql-accent: #c084fc;
+  --ql-text: #f3f4f6;
+  --ql-muted: #9ca3af;
+  --ql-glow: rgba(168, 85, 247, 0.35);
+}
+
+[data-theme="forest"] {
+  --ql-bg: #06100c;
+  --ql-surface: #0d1d17;
+  --ql-surface-2: #142a22;
+  --ql-border: rgba(16, 185, 129, 0.25);
+  --ql-primary: #10b981;
+  --ql-secondary: #f59e0b;
+  --ql-accent: #34d399;
+  --ql-text: #f0fdf4;
+  --ql-muted: #9ca3af;
+  --ql-glow: rgba(16, 185, 129, 0.32);
+}
+
+[data-theme="mystic"] {
+  --ql-bg: #110714;
+  --ql-surface: #1d0e22;
+  --ql-surface-2: #2a1531;
+  --ql-border: rgba(236, 72, 153, 0.26);
+  --ql-primary: #ec4899;
+  --ql-secondary: #8b5cf6;
+  --ql-accent: #f472b6;
+  --ql-text: #fdf2f8;
+  --ql-muted: #a1a1aa;
+  --ql-glow: rgba(236, 72, 153, 0.32);
+}
+
+[data-theme="cyber"] {
+  --ql-bg: #050b16;
+  --ql-surface: #0c1629;
+  --ql-surface-2: #13223d;
+  --ql-border: rgba(59, 130, 246, 0.28);
+  --ql-primary: #3b82f6;
+  --ql-secondary: #22d3ee;
+  --ql-accent: #60a5fa;
+  --ql-text: #eff6ff;
+  --ql-muted: #94a3b8;
+  --ql-glow: rgba(34, 211, 238, 0.3);
+}
+
+html,
+body {
+  background-color: var(--ql-bg);
+  color: var(--ql-text);
+  font-family: "Manrope", system-ui, sans-serif;
+  color-scheme: dark;
+  min-height: 100vh;
+}
+
+/* Subtle pixel-art dark grid background */
+body {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 18% 12%, var(--ql-glow), transparent 42%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+  background-attachment: fixed;
+}
+
+.font-heading {
+  font-family: "Tomorrow", sans-serif;
+}
+
+.font-pixel {
+  font-family: "Silkscreen", monospace;
+}
+
+.font-ui {
+  font-family: "Manrope", sans-serif;
+}
+
+.font-cursive {
+  font-family: "Mr Dafoe", cursive;
+}
+
+[data-density="compact"] {
+  --ql-card-pad: 0.75rem;
+  --ql-gap: 0.75rem;
+}
+
+[data-density="comfortable"],
+:root {
+  --ql-card-pad: 1.15rem;
+  --ql-gap: 1.1rem;
+}
+
+[data-density="spacious"] {
+  --ql-card-pad: 1.5rem;
+  --ql-gap: 1.4rem;
+}
+
+[data-animations="false"] *,
+[data-animations="false"] *::before,
+[data-animations="false"] *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+.ql-card {
+  background: linear-gradient(180deg, var(--ql-surface) 0%, rgba(10, 10, 20, 0.92) 100%);
+  border: 1px solid var(--ql-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  padding: var(--ql-card-pad);
+}
+
+.ql-glow-border {
+  border-color: var(--ql-primary);
+  box-shadow: 0 0 18px var(--ql-glow);
+}
+
+/* Custom dark styling for react-big-calendar */
+.rbc-calendar {
+  color: var(--ql-text);
+  font-family: "Manrope", sans-serif;
+}
+.rbc-toolbar button {
+  color: var(--ql-text);
+  background: var(--ql-surface-2);
+  border: 1px solid var(--ql-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+.rbc-toolbar button:hover,
+.rbc-toolbar button.rbc-active {
+  background: var(--ql-primary);
+  color: #fff;
+  border-color: var(--ql-primary);
+}
+.rbc-month-view,
+.rbc-time-view,
+.rbc-agenda-view {
+  border-color: var(--ql-border);
+  background: var(--ql-surface);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.rbc-header,
+.rbc-month-row + .rbc-month-row,
+.rbc-day-bg + .rbc-day-bg,
+.rbc-timeslot-group,
+.rbc-time-content,
+.rbc-time-header-content,
+.rbc-day-slot .rbc-time-slot {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+}
+.rbc-off-range-bg {
+  background: rgba(0, 0, 0, 0.28);
+}
+.rbc-today {
+  background: rgba(168, 85, 247, 0.14) !important;
+}
+.rbc-event {
+  border-radius: 6px !important;
+  font-size: 0.78rem;
+  padding: 2px 6px !important;
+  border: none !important;
+}
+.rbc-show-more {
+  color: var(--ql-secondary);
+  background: transparent;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.25);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ql-primary);
+}
